@@ -1,5 +1,8 @@
 # VoxLead AI — Voice-First Intelligent CRM
 
+[![CI](https://github.com/THAKURSAHAB9910/voxlead-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/THAKURSAHAB9910/voxlead-ai/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-voxlead--ai--eta.vercel.app-10b981?style=for-the-badge&logo=vercel)](https://voxlead-ai-eta.vercel.app)
+
 > **VoxLead AI** is an enterprise-minded, multi-tenant AI-powered outbound sales calling CRM designed for high-conversion sales teams (real estate agencies, educational institutes, clinics, salons, and service providers).
 
 ---
