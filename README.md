@@ -1,9 +1,18 @@
 # VoxLead AI — Voice-First Intelligent CRM
 
 [![CI](https://github.com/THAKURSAHAB9910/voxlead-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/THAKURSAHAB9910/voxlead-ai/actions/workflows/ci.yml)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-voxlead--ai--eta.vercel.app-10b981?style=for-the-badge&logo=vercel)](https://voxlead-ai-eta.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-voxlead--ai--peach.vercel.app-10b981?style=for-the-badge&logo=vercel)](https://voxlead-ai-peach.vercel.app)
 
 > **VoxLead AI** is an enterprise-minded, multi-tenant AI-powered outbound sales calling CRM designed for high-conversion sales teams (real estate agencies, educational institutes, clinics, salons, and service providers).
+
+---
+
+## 🌐 Live Application & Demo Links
+
+- **Production URL**: [https://voxlead-ai-peach.vercel.app](https://voxlead-ai-peach.vercel.app)
+- **Sign In / 1-Click Demo**: [https://voxlead-ai-peach.vercel.app/login](https://voxlead-ai-peach.vercel.app/login)
+- **Live Voice Agent (English / Hindi / Punjabi)**: [https://voxlead-ai-peach.vercel.app/voice-agent](https://voxlead-ai-peach.vercel.app/voice-agent)
+- **API Health Endpoint**: [https://voxlead-ai-peach.vercel.app/api/v1/health](https://voxlead-ai-peach.vercel.app/api/v1/health)
 
 ---
 

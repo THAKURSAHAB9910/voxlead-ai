@@ -28,6 +28,25 @@ export default function RegisterPage() {
     }
   };
 
+  const handleDemoRegister = async () => {
+    setLoading(true);
+    try {
+      const suffix = Date.now().toString().slice(-6);
+      await register({
+        organization_name: 'VoxLead Demo Corp',
+        full_name: 'Vishesh',
+        email: `vishesh.${suffix}@voxlead.ai`,
+        password: 'DemoPass123!',
+      });
+      toast.success('Demo account created! Welcome to VoxLead AI.');
+      navigate('/dashboard');
+    } catch (err: any) {
+      toast.error(err?.response?.data?.detail || 'Demo registration failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-indigo-900 to-purple-900 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
@@ -39,7 +58,17 @@ export default function RegisterPage() {
           <p className="text-indigo-300 mt-1">Start your free account</p>
         </div>
         <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/10">
-          <h2 className="text-xl font-semibold text-white mb-6">Create your organization</h2>
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl font-semibold text-white">Create your organization</h2>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleDemoRegister}
+              className="px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold rounded-lg text-xs transition-colors"
+            >
+              1-Click Demo
+            </button>
+          </div>
           <form onSubmit={handleSubmit} className="space-y-4">
             {[
               { key: 'organization_name', label: 'Company / Organization Name', placeholder: 'Acme Real Estate', type: 'text' },

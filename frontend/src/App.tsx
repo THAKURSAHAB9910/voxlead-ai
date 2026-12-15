@@ -17,6 +17,7 @@ import KnowledgePage from './pages/KnowledgePage';
 import FollowUpsPage from './pages/FollowUpsPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import SettingsPage from './pages/SettingsPage';
+import VoiceAgentPage from './pages/VoiceAgentPage';
 import Layout from './components/Layout';
 
 const queryClient = new QueryClient({
@@ -56,6 +57,7 @@ function AppRoutes() {
       <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="voice-agent" element={<VoiceAgentPage />} />
         <Route path="leads" element={<LeadsPage />} />
         <Route path="leads/:id" element={<LeadDetailPage />} />
         <Route path="customers" element={<CustomersPage />} />

@@ -5,7 +5,7 @@ import { Phone, Eye, EyeOff, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, register } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,6 +20,24 @@ export default function LoginPage() {
       navigate('/dashboard');
     } catch (err: any) {
       toast.error(err?.response?.data?.detail || 'Invalid email or password');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setLoading(true);
+    try {
+      const suffix = Date.now().toString().slice(-6);
+      await register({
+        organization_name: 'VoxLead Demo Corp',
+        full_name: 'Vishesh',
+        email: `vishesh.${suffix}@voxlead.ai`,
+        password: 'DemoPass123!',
+      });
+      navigate('/voice-agent');
+    } catch (err: any) {
+      toast.error(err?.response?.data?.detail || 'Demo login failed');
     } finally {
       setLoading(false);
     }
@@ -74,6 +92,14 @@ export default function LoginPage() {
             >
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               {loading ? 'Signing in...' : 'Sign in'}
+            </button>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleDemoLogin}
+              className="w-full py-2.5 px-4 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold rounded-lg transition-colors disabled:opacity-60 flex items-center justify-center gap-2 text-sm"
+            >
+              1-Click Instant Demo Login (Vishesh)
             </button>
           </form>
           <p className="mt-5 text-center text-indigo-300 text-sm">

@@ -1,6 +1,10 @@
 import axios, { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 
-const BASE_URL = (import.meta as any).env?.VITE_API_URL || 'http://localhost:8000';
+const RAW_URL = (((import.meta as any).env?.VITE_API_URL as string) || '').trim().replace(/\/+$/, '');
+const IS_LOCALHOST =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const BASE_URL = RAW_URL || (IS_LOCALHOST ? 'http://localhost:8000' : '');
 
 const apiClient: AxiosInstance = axios.create({
   baseURL: `${BASE_URL}/api/v1`,
@@ -41,8 +45,10 @@ apiClient.interceptors.response.use(
   (response: AxiosResponse) => response,
   async (error) => {
     const originalRequest = error.config;
+    const reqUrl = originalRequest?.url || '';
+    const isAuthRoute = reqUrl.includes('/auth/login') || reqUrl.includes('/auth/register') || reqUrl.includes('/auth/refresh');
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && !originalRequest._retry && !isAuthRoute) {
       const refreshToken = localStorage.getItem('refresh_token');
 
       if (!refreshToken) {

@@ -3,12 +3,13 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../stores/authStore';
 import {
   LayoutDashboard, Users, Phone, Megaphone, BookOpen, Calendar,
-  BarChart2, Settings, LogOut, ChevronLeft, ChevronRight, UserCheck, Menu, X
+  BarChart2, Settings, LogOut, ChevronLeft, ChevronRight, UserCheck, Menu, X, Headphones
 } from 'lucide-react';
 import { clsx } from 'clsx';
 
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/voice-agent', icon: Headphones, label: 'Voice Agent' },
   { to: '/leads', icon: UserCheck, label: 'Leads' },
   { to: '/customers', icon: Users, label: 'Customers' },
   { to: '/calls', icon: Phone, label: 'Calls' },

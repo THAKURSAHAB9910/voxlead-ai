@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
 
@@ -14,7 +15,11 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "production"
 
     # Database
-    DATABASE_URL: str = "postgresql+asyncpg://voxlead:voxlead@localhost:5432/voxlead"
+    DATABASE_URL: str = (
+        "sqlite+aiosqlite:////tmp/voxlead.db"
+        if os.environ.get("VERCEL")
+        else "postgresql+asyncpg://voxlead:voxlead@localhost:5432/voxlead"
+    )
     DATABASE_POOL_SIZE: int = 10
     DATABASE_MAX_OVERFLOW: int = 20
 
@@ -29,7 +34,7 @@ class Settings(BaseSettings):
 
     # CORS
     FRONTEND_URL: str = "http://localhost:3000"
-    ALLOWED_ORIGINS: list[str] = ["http://localhost:3000"]
+    ALLOWED_ORIGINS: list[str] = ["*"]
 
     # OpenAI
     OPENAI_API_KEY: str = ""
